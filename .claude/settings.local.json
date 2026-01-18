@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(source venv/bin/activate)",
+      "Bash(python3 -c \"from labjack import ljm; h = ljm.openS\\(''T7'', ''ANY'', ''ANY''\\); print\\(f''DAC0 = {ljm.eReadName\\(h, \"\"DAC0\"\"\\):.3f} V''\\); print\\(f''FIO4 = {int\\(ljm.eReadName\\(h, \"\"FIO4\"\"\\)\\)}''\\); ljm.close\\(h\\)\")",
+      "Bash(python3 -c \"\nfrom labjack import ljm\nh = ljm.openS\\(''T7'', ''ANY'', ''ANY''\\)\n# Set safe state: DAC0=0 first, then ensure relay off\nljm.eWriteName\\(h, ''DAC0'', 0.0\\)\nljm.eWriteName\\(h, ''FIO4'', 0\\)\nprint\\(''Safe state set: DAC0=0.0V, FIO4=0 \\(relay OFF\\)''\\)\nprint\\(f''Verify - DAC0: {ljm.eReadName\\(h, \"\"DAC0\"\"\\):.3f}V, FIO4: {int\\(ljm.eReadName\\(h, \"\"FIO4\"\"\\)\\)}''\\)\nljm.close\\(h\\)\n\")"
+    ]
+  }
+}
